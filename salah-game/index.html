@@ -71,7 +71,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .piece.shake{animation:sh .35s;border-color:var(--bad)}
 @keyframes sh{25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
 .res{text-align:center}
-.res .big{font:700 56px/1.2 var(--disp);color:var(--brass);letter-spacing:6px}
+.res .big{line-height:1}
 .res p{margin:6px 0}
 @media (min-width:700px){
 body{font-size:21px}
@@ -86,9 +86,16 @@ body{font-size:21px}
 .opt{font-size:23px;padding:18px 22px}.why{font-size:21px}
 .go{font-size:23px;padding:16px}
 .slot{min-height:56px;font-size:22px;padding:10px 18px}.piece{font-size:22px;padding:12px 20px}
-.res .big{font-size:80px}.res .go{max-width:460px;margin-inline:auto;margin-top:16px}
+.res .big svg{width:96px;height:96px}.mascot svg{width:170px;height:170px}.stars svg{width:36px;height:36px}.res .go{max-width:460px;margin-inline:auto;margin-top:16px}
 .note{font-size:18px}
 }
+.stars{display:inline-flex;gap:3px;margin-inline-start:auto;filter:drop-shadow(0 0 4px rgba(255,201,40,.7))}
+.stars svg{width:30px;height:30px}.chip svg{vertical-align:-4px}
+.res .big{display:flex;justify-content:center;gap:10px;filter:drop-shadow(0 0 10px rgba(255,201,40,.8))}
+.res .big svg{width:72px;height:72px;animation:pop .6s backwards}.res .big svg:nth-child(2){animation-delay:.15s}.res .big svg:nth-child(3){animation-delay:.3s}
+.mascot{display:flex;justify-content:center;margin-top:14px}.mascot svg{width:128px;height:128px;animation:pop .5s}
+.react{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:50;pointer-events:none}.react svg{width:170px;height:170px;animation:pop .45s;filter:drop-shadow(0 8px 14px rgba(0,0,0,.25))}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
 </style>
 <script>
 const C=[
@@ -109,10 +116,10 @@ const stages=[
 {id:1,name:'شروط الصلاة',sub:'تسعة شروط قبل أن تكبّر',type:'quiz',
  intro:['الشروط تسبق الصلاة وتستمر معها، ومن فقد شرطاً لم تصح صلاته.','التسعة: '+C.map(c=>c[0]).join('، ')+'.'],items:condItems},
 {id:2,name:'ترتيب الوضوء',sub:'ابدأ بالنية وانتهِ بالقدمين',type:'order',
- intro:['الوضوء هو طريق رفع الحدث الأصغر.','المس الخطوات بالترتيب الصحيح من الأولى إلى الأخيرة.'],
+ intro:['الوضوء هو طريق رفع الحدث الأصغر.','المسي الخطوات بالترتيب الصحيح من الأولى إلى الأخيرة.'],
  steps:['النية والتسمية','غسل الكفين','المضمضة والاستنشاق','غسل الوجه','غسل اليدين مع المرفقين','مسح الرأس والأذنين','غسل الرجلين مع الكعبين']},
 {id:3,name:'ترتيب أفعال الصلاة',sub:'من التكبير إلى التسليم',type:'order',
- intro:['للصلاة أركان لا تسقط عمداً ولا سهواً، ومنها الترتيب بينها.','رتّب أفعال الركعة الأخيرة من أولها إلى آخرها.'],
+ intro:['للصلاة أركان لا تسقط عمداً ولا سهواً، ومنها الترتيب بينها.','رتّبي أفعال الركعة الأخيرة من أولها إلى آخرها.'],
  steps:['تكبيرة الإحرام','قراءة الفاتحة','الركوع','الرفع من الركوع والاعتدال','السجود الأول','الجلوس بين السجدتين','السجود الثاني','التشهد الأخير','التسليم']},
 {id:4,name:'الأوقات والركعات',sub:'خمس صلوات في اليوم والليلة',type:'quiz',
  intro:['الفجر ركعتان، والظهر أربع، والعصر أربع، والمغرب ثلاث، والعشاء أربع.','الوقت شرط: يدخل وقت الظهر بزوال الشمس، والمغرب بغروبها، والفجر بطلوع الفجر الصادق.'],
@@ -125,7 +132,7 @@ const stages=[
  mk('كم عدد الصلوات المفروضة في اليوم والليلة؟','خمس',['ثلاث','أربع','ست'],'خمس صلوات مفروضة: الفجر والظهر والعصر والمغرب والعشاء.'),
  mk('أي صلاة تُصلّى ركعتين من هذه الصلوات؟','الفجر',['الظهر','العصر','العشاء'],'الفجر هي الصلاة الثنائية بين الخمس.')]},
 {id:5,name:'هل تصح الصلاة؟',sub:'طبّق الشروط على مواقف',type:'quiz',
- intro:['اقرأ كل موقف واحكم: هل صلاته صحيحة؟','هذه اللعبة للتعلم، وللمسائل التفصيلية ارجع إلى أهل العلم.'],
+ intro:['اقرئي كل موقف واحكمي: هل صلاته صحيحة؟','هذه اللعبة للتعلم، وللمسائل التفصيلية ارجعي إلى أهل العلم.'],
  items:()=>{const o=(c,w)=>[c,w];return [
  ['صلّى وهو يعلم أن في ثوبه نجاسة.',0,'لا تصح: من شروط الصلاة إزالة النجاسة عن البدن والثوب.'],
  ['صلّى الظهر قبل دخول وقتها متعمداً.',0,'لا تصح: دخول الوقت شرط في صحة الفريضة.'],
@@ -139,20 +146,25 @@ const stages=[
 ];
 let S={done:{},pts:0},cur=null;
 const app=document.getElementById('app');
-const star=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const SP='M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z';
+const sv=(f,w)=>'<svg viewBox="0 0 24 24" width="'+(w||28)+'" height="'+(w||28)+'" aria-hidden="true"><path d="'+SP+'" fill="'+(f?'#ffc928':'none')+'" stroke="'+(f?'#d98a00':'#d9a8bf')+'" stroke-width="1.6" stroke-linejoin="round"/>'+(f?'<path d="M9.5 8.2l2.5-3.8" stroke="#fff6c9" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>':'')+'</svg>';
+const star=n=>[1,2,3].map(i=>sv(i<=n)).join('');
+const UNI='<svg viewBox="0 0 120 120" role="img" aria-label="يونيكورن مبتسم"><circle cx="30" cy="62" r="13" fill="#c58bff"/><circle cx="24" cy="82" r="11" fill="#ff7bb0"/><circle cx="92" cy="62" r="13" fill="#c58bff"/><circle cx="98" cy="82" r="11" fill="#ff7bb0"/><circle cx="48" cy="34" r="11" fill="#ff7bb0"/><circle cx="72" cy="34" r="11" fill="#c58bff"/><path d="M40 48L33 22l20 12z" fill="#ffb3d1"/><path d="M80 48l7-26-20 12z" fill="#ffb3d1"/><path d="M60 3L51 40h18z" fill="#ffd54f" stroke="#e0a020" stroke-width="1.5" stroke-linejoin="round"/><path d="M54 27l13-4M56 18l9-3" stroke="#e0a020" stroke-width="1.5"/><ellipse cx="60" cy="70" rx="35" ry="31" fill="#ffb3d1"/><ellipse cx="60" cy="86" rx="17" ry="11" fill="#ffd9e8"/><path d="M42 66q6-9 13 0M65 66q6-9 13 0" fill="none" stroke="#4a1d3a" stroke-width="3.5" stroke-linecap="round"/><circle cx="40" cy="80" r="6" fill="#ff6fa3" opacity=".55"/><circle cx="80" cy="80" r="6" fill="#ff6fa3" opacity=".55"/><path d="M50 84q10 10 20 0" fill="none" stroke="#4a1d3a" stroke-width="3" stroke-linecap="round"/><circle cx="54" cy="90" r="1.6" fill="#c9306b"/><circle cx="66" cy="90" r="1.6" fill="#c9306b"/><path d="M104 24l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM12 28l1.6 4 4 1.6-4 1.6L12 40l-1.6-4.8-4-1.6 4-1.6z" fill="#ffc928"/></svg>';
+const SAD='<svg viewBox="0 0 120 120" role="img" aria-label="بنت حزينة"><circle cx="20" cy="80" r="13" fill="#5a3350"/><circle cx="100" cy="80" r="13" fill="#5a3350"/><circle cx="60" cy="56" r="36" fill="#5a3350"/><circle cx="60" cy="72" r="31" fill="#ffd9c2"/><path d="M28 66q2-30 32-30t32 30q-14-14-32-14T28 66z" fill="#5a3350"/><path d="M60 30l-14-12 2 20zM60 30l14-12-2 20z" fill="#ff6fa3"/><circle cx="60" cy="30" r="5" fill="#c9306b"/><path d="M40 62l10-3M80 62l-10-3" stroke="#5a3350" stroke-width="3" stroke-linecap="round"/><ellipse cx="46" cy="72" rx="6" ry="7.5" fill="#3b2237"/><ellipse cx="74" cy="72" rx="6" ry="7.5" fill="#3b2237"/><circle cx="44" cy="69" r="2.2" fill="#fff"/><circle cx="72" cy="69" r="2.2" fill="#fff"/><path d="M46 82q-5 7 0 11q5-4 0-11z" fill="#6ec6ff" stroke="#3b9be0" stroke-width="1"/><circle cx="38" cy="86" r="5" fill="#ff8aa8" opacity=".5"/><circle cx="82" cy="86" r="5" fill="#ff8aa8" opacity=".5"/><path d="M50 96q10-9 20 0" fill="none" stroke="#3b2237" stroke-width="3" stroke-linecap="round"/></svg>';
+const react=ok=>{const d=document.createElement('div');d.className='react';d.innerHTML=ok?UNI:SAD;document.body.appendChild(d);setTimeout(()=>d.remove(),900)};
 const bg='<svg class="pat" aria-hidden="true"><defs><pattern id="p" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M30 4l6 14 14-6-6 14 14 6-14 6 6 14-14-6-6 14-6-14-14 6 6-14-14-6 14-6-6-14 14 6z" fill="none" stroke="#fff" stroke-width="1.5"/></pattern></defs><rect width="100%" height="100%" fill="url(#p)"/></svg>';
 function home(){
  cur=null;const nd=Object.keys(S.done).length,tot=Object.values(S.done).reduce((a,d)=>a+d.stars,0);
- app.innerHTML='<header class="hero">'+bg+'<h1>رحلة الصلاة</h1><p>خمس محطات تعلّمك شروط الصلاة وأركانها خطوة بخطوة.</p><div class="by"><span class="lb">عمل الطالبات</span><b>الجازي ماجد القحطاني</b><b>زينب بالعيسى</b><b>جوري عتيبه</b><b>سعاد الدريويش</b><b>شادن الجويد</b><b>دانه الواكد</b><span class="lb">أول متوسط / ب</span></div><div class="score"><span class="chip">النقاط: '+S.pts+'</span><span class="chip">النجوم: '+tot+' / 15</span></div></header><div class="path">'+
+ app.innerHTML='<header class="hero">'+bg+'<h1>رحلة الصلاة</h1><p>خمس محطات تعلّمك شروط الصلاة وأركانها خطوة بخطوة.</p><div class="by"><span class="lb">عمل الطالبات</span><b>الجازي ماجد القحطاني</b><b>زينب بالعيسى</b><b>جوري عتيبه</b><b>سعاد الدريويش</b><b>شادن الجويد</b><b>دانه الواكد</b><span class="lb">أول متوسط / ب</span></div><div class="score"><span class="chip">النقاط: '+S.pts+'</span><span class="chip">'+sv(true,20)+' النجوم: '+tot+' / 15</span></div></header><div class="path">'+
  stages.map(s=>{const d=S.done[s.id],lock=s.id>1&&!S.done[s.id-1];return '<button class="stage'+(d?' done':'')+'" data-i="'+s.id+'"'+(lock?' disabled':'')+'><span class="num"><span>'+s.id+'</span></span><span><h3>'+s.name+'</h3><small>'+s.sub+'</small></span>'+(d?'<span class="stars" aria-label="'+d.stars+' نجوم">'+star(d.stars)+'</span>':'')+'</button>'}).join('')+'</div>'+
- (nd==5?'<div class="card res"><h2>أتممت الرحلة</h2><p>راجع أي محطة لتحسّن نجومك.</p></div>':'')+
- '<p class="note">لعبة تعليمية مبسّطة. للمسائل التفصيلية اسأل أهل العلم.</p><p class="note" style="margin-top:10px;border:0;padding:0">عمل الطالبات: الجازي ماجد القحطاني، زينب بالعيسى، جوري عتيبه، سعاد الدريويش، شادن الجويد، دانه الواكد. أول متوسط / ب</p>';
+ (nd==5?'<div class="card res"><h2>أتممتِ الرحلة</h2><p>راجعي أي محطة لتحسّني نجومك.</p></div>':'')+
+ '<p class="note">لعبة تعليمية مبسّطة. للمسائل التفصيلية اسألي أهل العلم.</p><p class="note" style="margin-top:10px;border:0;padding:0">عمل الطالبات: الجازي ماجد القحطاني، زينب بالعيسى، جوري عتيبه، سعاد الدريويش، شادن الجويد، دانه الواكد. أول متوسط / ب</p>';
  app.querySelectorAll('.stage').forEach(b=>b.onclick=()=>intro(+b.dataset.i));
 }
 function topbar(p){return '<div class="top"><button class="back" id="bk" aria-label="رجوع">‹ رجوع</button><div class="bar"><i style="width:'+p+'%"></i></div><span class="pts">'+S.pts+'</span></div>'}
 function intro(id){
  const s=stages.find(x=>x.id==id);cur={s};
- app.innerHTML=topbar(0)+'<div class="card"><h2>'+s.name+'</h2><ul>'+s.intro.map(t=>'<li>'+t+'</li>').join('')+'</ul><button class="go" id="st">ابدأ</button></div>';
+ app.innerHTML=topbar(0)+'<div class="card"><h2>'+s.name+'</h2><ul>'+s.intro.map(t=>'<li>'+t+'</li>').join('')+'</ul><button class="go" id="st">ابدئي</button></div>';
  bk.onclick=home;st.onclick=()=>s.type=='quiz'?startQuiz(s):startOrder(s);
 }
 function startQuiz(s){cur={s,items:s.items(),i:0,first:0,pts:0};quiz()}
@@ -165,28 +177,28 @@ function quiz(){
   const right=it.opts[b.dataset.k]==it.a;
   if(right){b.classList.add('ok');app.querySelectorAll('.opt').forEach(x=>x.disabled=true);
    if(!tried){c.first++;c.pts+=10;S.pts+=10}
-   fb.innerHTML='<div class="why ok">'+it.why+'</div><button class="go" id="nx">'+(c.i+1<c.items.length?'التالي':'النتيجة')+'</button>';
+   fb.innerHTML='<div class="mascot">'+UNI+'</div><div class="why ok">'+it.why+'</div><button class="go" id="nx">'+(c.i+1<c.items.length?'التالي':'النتيجة')+'</button>';
    nx.onclick=()=>{c.i++;c.i<c.items.length?quiz():finish(c.first/c.items.length,c.pts)};
    document.querySelector('.pts').textContent=S.pts;
-  }else{b.classList.add('no');b.disabled=true;tried=true;fb.innerHTML='<div class="why no">ليست هذه الإجابة، حاول مرة أخرى.</div>'}
+  }else{b.classList.add('no');b.disabled=true;tried=true;fb.innerHTML='<div class="mascot">'+SAD+'</div><div class="why no">ليست هذه الإجابة، حاولي مرة أخرى.</div>'}
  });
 }
 function startOrder(s){cur={s,next:0,miss:0,pool:shuffle(s.steps.map((t,i)=>({t,i})))};order()}
 function order(){
  const c=cur,s=c.s;
- app.innerHTML=topbar(c.next/s.steps.length*100)+'<div class="card"><div class="q">'+(s.id==2?'رتّب خطوات الوضوء':'رتّب أفعال الصلاة')+'</div><div class="ans">'+s.steps.map((t,i)=>'<div class="slot'+(i<c.next?' f':'')+'"><b>'+(i+1)+'</b>'+(i<c.next?t:'')+'</div>').join('')+'</div><div class="pool">'+c.pool.filter(p=>p.i>=c.next).map(p=>'<button class="piece" data-i="'+p.i+'">'+p.t+'</button>').join('')+'</div></div>';
+ app.innerHTML=topbar(c.next/s.steps.length*100)+'<div class="card"><div class="q">'+(s.id==2?'رتّبي خطوات الوضوء':'رتّبي أفعال الصلاة')+'</div><div class="ans">'+s.steps.map((t,i)=>'<div class="slot'+(i<c.next?' f':'')+'"><b>'+(i+1)+'</b>'+(i<c.next?t:'')+'</div>').join('')+'</div><div class="pool">'+c.pool.filter(p=>p.i>=c.next).map(p=>'<button class="piece" data-i="'+p.i+'">'+p.t+'</button>').join('')+'</div></div>';
  bk.onclick=home;
  app.querySelectorAll('.piece').forEach(b=>b.onclick=()=>{
-  if(+b.dataset.i==c.next){c.next++;S.pts+=c.miss?5:10;c.got=(c.got||0)+(c.miss?5:10);c.next==s.steps.length?finish(c.miss==0?1:c.miss<=2?.7:.4,c.got):order()}
-  else{c.miss++;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400)}
+  if(+b.dataset.i==c.next){react(true);c.next++;S.pts+=c.miss?5:10;c.got=(c.got||0)+(c.miss?5:10);c.next==s.steps.length?finish(c.miss==0?1:c.miss<=2?.7:.4,c.got):order()}
+  else{react(false);c.miss++;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400)}
  });
 }
 function finish(r,pts){
  const s=cur.s,st=r>=.9?3:r>=.6?2:1,old=S.done[s.id];
  if(!old||old.stars<st)S.done[s.id]={stars:st,pts};
- const msg=['','أحسنت، أعد المحاولة لنجمات أكثر.','عمل جيد، قريب من الإتقان.','ممتاز، أتقنت هذه المحطة.'][st];
+ const msg=['','أحسنتِ، أعيدي المحاولة لنجمات أكثر.','عمل جيد، قريب من الإتقان.','ممتاز، أتقنتِ هذه المحطة.'][st];
  const nxt=stages.find(x=>x.id==s.id+1);
- app.innerHTML=topbar(100)+'<div class="card res"><div class="big" aria-label="'+st+' نجوم">'+star(st)+'</div><h2>'+s.name+'</h2><p>'+msg+'</p><p>نقاط هذه المحطة: '+pts+'</p>'+(nxt?'<button class="go" id="n">المحطة التالية</button>':'')+'<button class="go ghost" id="a">أعد المحطة</button><button class="go ghost" id="h">الخريطة</button></div>';
+ app.innerHTML=topbar(100)+'<div class="card res"><div class="big" aria-label="'+st+' نجوم">'+star(st)+'</div><h2>'+s.name+'</h2><p>'+msg+'</p><p>نقاط هذه المحطة: '+pts+'</p>'+(nxt?'<button class="go" id="n">المحطة التالية</button>':'')+'<button class="go ghost" id="a">أعيدي المحطة</button><button class="go ghost" id="h">الخريطة</button></div>';
  bk.onclick=home;h.onclick=home;a.onclick=()=>intro(s.id);if(nxt)n.onclick=()=>intro(nxt.id);
 }
 try{var hot=window.claude&&window.claude.hot;
