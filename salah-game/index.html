@@ -17,18 +17,18 @@ body{background:var(--bg);color:var(--ink);font:400 17px/1.7 var(--body);-webkit
 h1,h2,h3{font-family:var(--disp);font-weight:700;margin:0;text-wrap:balance;line-height:1.3}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
-.wrap{max-width:480px;margin:0 auto;padding:0 16px 40px}
+.wrap{--g:16px;max-width:480px;margin:0 auto;padding:0 var(--g) 40px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.hero{position:relative;margin:0 -16px;padding:34px 20px 28px;background:var(--accent);color:var(--accent-ink);overflow:hidden}
+.hero{position:relative;margin:0 calc(var(--g)*-1);padding:34px 20px 28px;background:var(--accent);color:var(--accent-ink);overflow:hidden}
 .hero svg.pat{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;opacity:.16}
 .hero>*{position:relative}
 .hero h1{font-size:40px}
 .hero p{margin:6px 0 0;opacity:.92;max-width:30ch}
-.by{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.3);font-size:15px;line-height:1.6}.by b{font-family:var(--disp);font-weight:500;display:block;font-size:17px;line-height:1.5}
+.by{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.3);font-size:15px;line-height:1.6}.by .lb{display:block}.by b{font-family:var(--disp);font-weight:500;display:block;font-size:17px;line-height:1.5}
 .score{display:flex;gap:10px;margin-top:18px}
 .chip{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 14px;font-weight:600;font-size:15px}
 .path{display:flex;flex-direction:column;gap:14px;margin-top:22px}
@@ -73,6 +73,22 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .res{text-align:center}
 .res .big{font:700 56px/1.2 var(--disp);color:var(--brass);letter-spacing:6px}
 .res p{margin:6px 0}
+@media (min-width:700px){
+body{font-size:21px}
+.wrap{--g:48px;max-width:none;min-height:100vh}
+.hero{padding:44px var(--g) 36px}.hero h1{font-size:68px}.hero p{max-width:none;font-size:25px}
+.by{font-size:20px}.by b{font-size:24px;display:inline-block;margin-inline-end:26px}.by{line-height:1.9}.chip{font-size:20px;padding:6px 20px}
+.path{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+.stage{padding:22px 26px;gap:20px}.num{width:66px;height:66px;font-size:30px}.stage h3{font-size:28px}.stage small{font-size:19px}
+.top{padding:26px 0 10px}.back,.pts{font-size:20px}.bar{height:12px}
+.card{padding:36px;margin-top:18px;border-radius:26px}.card h2{font-size:40px}.card li{font-size:23px}
+.q{font-size:30px}.opts{grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.opt{font-size:23px;padding:18px 22px}.why{font-size:21px}
+.go{font-size:23px;padding:16px}
+.slot{min-height:56px;font-size:22px;padding:10px 18px}.piece{font-size:22px;padding:12px 20px}
+.res .big{font-size:80px}.res .go{max-width:460px;margin-inline:auto;margin-top:16px}
+.note{font-size:18px}
+}
 </style>
 <script>
 const C=[
@@ -127,7 +143,7 @@ const star=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 const bg='<svg class="pat" aria-hidden="true"><defs><pattern id="p" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M30 4l6 14 14-6-6 14 14 6-14 6 6 14-14-6-6 14-6-14-14 6 6-14-14-6 14-6-6-14 14 6z" fill="none" stroke="#fff" stroke-width="1.5"/></pattern></defs><rect width="100%" height="100%" fill="url(#p)"/></svg>';
 function home(){
  cur=null;const nd=Object.keys(S.done).length,tot=Object.values(S.done).reduce((a,d)=>a+d.stars,0);
- app.innerHTML='<header class="hero">'+bg+'<h1>رحلة الصلاة</h1><p>خمس محطات تعلّمك شروط الصلاة وأركانها خطوة بخطوة.</p><div class="by">عمل الطالبات<b>الجازي ماجد القحطاني</b><b>زينب بالعيسى</b><b>جوري عتيبه</b><b>سعاد الدريويش</b><b>شادن الجويد</b><b>دانه الواكد</b>أول متوسط / ب</div><div class="score"><span class="chip">النقاط: '+S.pts+'</span><span class="chip">النجوم: '+tot+' / 15</span></div></header><div class="path">'+
+ app.innerHTML='<header class="hero">'+bg+'<h1>رحلة الصلاة</h1><p>خمس محطات تعلّمك شروط الصلاة وأركانها خطوة بخطوة.</p><div class="by"><span class="lb">عمل الطالبات</span><b>الجازي ماجد القحطاني</b><b>زينب بالعيسى</b><b>جوري عتيبه</b><b>سعاد الدريويش</b><b>شادن الجويد</b><b>دانه الواكد</b><span class="lb">أول متوسط / ب</span></div><div class="score"><span class="chip">النقاط: '+S.pts+'</span><span class="chip">النجوم: '+tot+' / 15</span></div></header><div class="path">'+
  stages.map(s=>{const d=S.done[s.id],lock=s.id>1&&!S.done[s.id-1];return '<button class="stage'+(d?' done':'')+'" data-i="'+s.id+'"'+(lock?' disabled':'')+'><span class="num"><span>'+s.id+'</span></span><span><h3>'+s.name+'</h3><small>'+s.sub+'</small></span>'+(d?'<span class="stars" aria-label="'+d.stars+' نجوم">'+star(d.stars)+'</span>':'')+'</button>'}).join('')+'</div>'+
  (nd==5?'<div class="card res"><h2>أتممت الرحلة</h2><p>راجع أي محطة لتحسّن نجومك.</p></div>':'')+
  '<p class="note">لعبة تعليمية مبسّطة. للمسائل التفصيلية اسأل أهل العلم.</p><p class="note" style="margin-top:10px;border:0;padding:0">عمل الطالبات: الجازي ماجد القحطاني، زينب بالعيسى، جوري عتيبه، سعاد الدريويش، شادن الجويد، دانه الواكد. أول متوسط / ب</p>';
