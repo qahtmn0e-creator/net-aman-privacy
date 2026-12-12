@@ -222,7 +222,7 @@ const today=()=>ymd(new Date());
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return ymd(d)};
 const streakNow=p=>(p.last===today()||p.last===yday())?p.streak:0;
 function touch(p){const t=today();if(p.last===t)return;p.streak=(p.last===yday())?p.streak+1:1;p.last=t}
-const T=[0,60,150,280,450,650,900,1200],TT=['بتلة صغيرة','فراشة نشيطة','لؤلؤة متألقة','وردة مجتهدة','أميرة النور','نجمة ساطعة','ياسمينة الصلاة','ملكة المعرفة'];
+const T=[0,60,150,280,450,650,900,1200],TT=['زهرة الأمل','فراشة الفجر','لؤلؤة البحر','ياقوتة مضيئة','أميرة العلم','نجمة الثريا','قمر الصلاة','ملكة الإتقان'];
 function lv(xp){let i=0;while(i+1<T.length&&xp>=T[i+1])i++;return {n:i+1,t:TT[i],a:T[i],b:(T[i+1]!==undefined?T[i+1]:null)}}
 const ST=p=>Object.keys(p.stages).reduce((a,k)=>a+p.stages[k].stars,0);
 const BON=[0,5,15,30];
@@ -237,7 +237,7 @@ const BADGES=[
 {id:'streak3',n:'مثابرة',d:'العبي 3 أيام متتالية',c:'#1fa398',ok:p=>streakNow(p)>=3},
 {id:'daily',n:'متحدية اليوم',d:'أنجزي التحدي اليومي',c:'#c0476b',ok:p=>!!p.daily},
 {id:'duel',n:'فارسة',d:'افوزي بمبارزة',c:'#5b8a3a',ok:p=>p.wins>=1},
-{id:'lvl4',n:'وردة المعرفة',d:'بلوغ المستوى 4',c:'#7a5cc0',ok:p=>lv(p.xp).n>=4}];
+{id:'lvl4',n:'ياقوتة العلم',d:'بلوغ المستوى 4',c:'#7a5cc0',ok:p=>lv(p.xp).n>=4}];
 let NEWB=[];
 function checkB(p){BADGES.forEach(b=>{if(!p.badges[b.id]&&b.ok(p)){p.badges[b.id]=today();NEWB.push(b);toast('وسام جديد: '+b.n)}})}
 function addXP(p,n){const before=lv(p.xp).n;p.xp+=n;const a=lv(p.xp);if(a.n>before)toast('مستوى جديد: '+a.t)}
