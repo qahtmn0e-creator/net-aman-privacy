@@ -141,6 +141,18 @@ body{font-size:21px}
 .toast{background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:16px;font-weight:600;text-align:center;animation:pop .35s;box-shadow:0 8px 20px rgba(0,0,0,.25)}
 @media (min-width:700px){.tab{font-size:20px;padding:10px 4px}.bg{grid-template-columns:repeat(5,1fr)}.pl{grid-template-columns:repeat(3,1fr)}.row{padding:12px 20px}.xpn{font-size:26px}.who h1{font-size:48px}.av{font-size:36px}.rowinfo small{font-size:16px}.meta{font-size:19px}.addp input{font-size:20px}}
 .who h1{font-size:32px}
+
+.aw{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.ad{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;background:var(--bg);border:2px solid var(--line);border-radius:20px;padding:14px 8px}
+.ad b{font-size:16px}.ad small{color:var(--mute)}.who2{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.cert{position:relative;margin-top:14px;border:7px double var(--brass);border-radius:22px;background:var(--surface);overflow:hidden}
+.cpat{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;opacity:.06;color:var(--ink)}
+.cin{position:relative;text-align:center;padding:26px 18px}
+.cin h2{font-size:38px;color:var(--accent)}.cin p{margin:8px 0}
+.cn{font:700 40px var(--disp);color:var(--brass);margin:6px 0}
+.cf{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media print{body *{visibility:hidden}.cert,.cert *{visibility:visible}.cert{position:absolute;top:0;left:0;right:0;margin:0}}
+@media (min-width:700px){.aw{grid-template-columns:repeat(3,1fr)}.cin h2{font-size:54px}.cn{font-size:60px}.cin p{font-size:24px}.cf{font-size:18px}}
 </style>
 <script>
 const C=[
@@ -271,10 +283,10 @@ function hero(p){
  const L=lv(p.xp),pc=L.b?Math.round((p.xp-L.a)/(L.b-L.a)*100):100;
  return '<header class="hero">'+bg+'<div class="who">'+avt(p,58)+'<div><h1>'+p.name+'</h1><small>المستوى '+L.n+' · '+L.t+'</small></div><button class="sw" data-act="sw">تبديل اللاعبة</button></div><div class="xp" role="img" aria-label="التقدم للمستوى التالي"><i style="width:'+pc+'%"></i></div><small class="xpl">'+p.xp+' نقطة'+(L.b?' · تبقّى '+(L.b-p.xp)+' للمستوى التالي':' · أعلى مستوى')+'</small><div class="score"><span class="chip">'+flame(18)+' تتابع '+streakNow(p)+' أيام</span><span class="chip">'+sv(true,18)+' '+ST(p)+' / 15</span><span class="chip">أوسمة '+Object.keys(p.badges).length+' / '+BADGES.length+'</span></div></header>';
 }
-const TABS=[['path','الرحلة'],['chal','التحدي'],['board','الصدارة'],['badges','الأوسمة']];
+const TABS=[['path','الرحلة'],['chal','التحدي'],['board','الصدارة'],['awards','الجوائز']];
 function home(){
  cur=null;const p=P();if(!p){pick();return}
- const body=DB.tab==='chal'?tabChal(p):DB.tab==='board'?tabBoard(p):DB.tab==='badges'?tabBadges(p):tabPath(p);
+ const body=DB.tab==='chal'?tabChal(p):DB.tab==='board'?tabBoard(p):(DB.tab==='awards'||DB.tab==='badges')?tabAwards(p):tabPath(p);
  app.innerHTML=hero(p)+'<nav class="tabs">'+TABS.map(t=>'<button class="tab'+(DB.tab===t[0]?' on':'')+'" data-act="tab" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</nav>'+body+foot();
 }
 ACT.home=()=>home();
@@ -293,6 +305,27 @@ function tabBoard(p){
 ACT.lb=d=>{DB.lb=d.v;save();home()};
 let RS=0;
 ACT.reset=()=>{if(!RS){RS=1;const b=document.getElementById('rs');b.textContent='اضغطي مرة أخرى للتأكيد';setTimeout(()=>{RS=0;const x=document.getElementById('rs');if(x)x.textContent='تصفير كل النتائج'},4000);return}RS=0;Object.keys(DB.players).forEach((id,i)=>{DB.players[id]=mkP(id,DB.players[id].name,i)});save();toast('تم تصفير النتائج');home()};
+const trophy=(c,w)=>'<svg viewBox="0 0 64 64" width="'+w+'" height="'+w+'" aria-hidden="true"><path d="M18 8h28v14a14 14 0 0 1-28 0z" fill="'+c+'"/><path d="M18 12H8c0 10 5 16 12 17M46 12h10c0 10-5 16-12 17" fill="none" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/><rect x="28" y="36" width="8" height="10" fill="'+c+'"/><rect x="19" y="46" width="26" height="9" rx="3" fill="'+c+'"/><path transform="translate(23 11) scale(.76)" d="'+SP+'" fill="#fff" opacity=".9"/></svg>';
+function awardList(){
+ const a=Object.values(DB.players),td=today();
+ const best=(f)=>{let b=null,v=0;a.forEach(x=>{const n=f(x);if(n>v){v=n;b=x}});return b?{p:b,v:v}:null};
+ return [
+  {t:'المتصدرة',c:'#e0a800',r:best(x=>x.xp),u:'نقطة'},
+  {t:'بطلة اليوم',c:'#e0568f',r:best(x=>x.daily&&x.daily.date===td?x.daily.score:0),u:'نقطة'},
+  {t:'الأكثر مثابرة',c:'#1fa398',r:best(streakNow),u:'أيام'},
+  {t:'ملكة المبارزة',c:'#8f5bd6',r:best(x=>x.wins),u:'فوز'},
+  {t:'جامعة النجوم',c:'#f08a3c',r:best(ST),u:'نجمة'},
+  {t:'جامعة الأوسمة',c:'#3d8fe0',r:best(x=>Object.keys(x.badges).length),u:'وسام'}];
+}
+function tabAwards(p){
+ const aw=awardList();
+ return '<section class="card"><h2>جوائز الفائزات</h2><div class="aw">'+aw.map(a=>'<div class="ad">'+trophy(a.c,56)+'<b>'+a.t+'</b>'+(a.r?'<span class="who2">'+avt(a.r.p,30)+a.r.p.name+'</span><small>'+a.r.v+' '+a.u+'</small>':'<small>لم تُحسم بعد</small>')+'</div>').join('')+'</div></section><section class="card"><h2>شهادتي</h2><p class="mute">شهادة تقدير باسمك ولقبك الحالي، تقدرين تعرضينها على معلمتك أو تصوّرينها.</p><button class="go" data-act="cert">اعرضي شهادتي</button></section>'+tabBadges(p);
+}
+ACT.cert=()=>{
+ const p=P(),L=lv(p.xp);let dt=today();try{dt=new Date().toLocaleDateString('ar-SA-u-ca-gregory',{year:'numeric',month:'long',day:'numeric'})}catch(e){}
+ app.innerHTML=topbar(100)+'<div class="cert"><svg class="cpat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#p)"/></svg><div class="cin"><div class="ct">'+trophy('#e0a800',84)+'</div><h2>شهادة تقدير</h2><p>تُمنح الطالبة</p><div class="cn">'+p.name+'</div><p>تقديراً لتميّزها في لعبة «رحلة الصلاة»<br>وحصولها على لقب <b>'+L.t+'</b><br>بمجموع '+p.xp+' نقطة و'+ST(p)+' نجمة و'+Object.keys(p.badges).length+' أوسمة</p><div class="cf"><span>'+dt+'</span><span>توقيع المعلمة: ____________</span></div></div></div><button class="go" data-act="print">طباعة الشهادة</button><button class="go ghost" data-act="tab" data-t="awards">رجوع</button>';
+};
+ACT.print=()=>{try{window.print()}catch(e){toast('صوّري الشاشة لحفظ الشهادة')}};
 function tabBadges(p){const n=Object.keys(p.badges).length;return '<section class="card"><h2>أوسمتي</h2><p class="mute">حصلتِ على '+n+' من '+BADGES.length+'.</p><div class="bg">'+BADGES.map(b=>'<div class="bd'+(p.badges[b.id]?'':' lock')+'">'+medal(b.c,56)+'<b>'+b.n+'</b><small>'+b.d+'</small></div>').join('')+'</div></section>'}
 /* ---------- المحطات ---------- */
 const rfOf=(sid,p)=>(p.stages[sid]&&p.stages[sid].stars===3)?.5:1;
