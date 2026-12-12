@@ -222,7 +222,7 @@ const today=()=>ymd(new Date());
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return ymd(d)};
 const streakNow=p=>(p.last===today()||p.last===yday())?p.streak:0;
 function touch(p){const t=today();if(p.last===t)return;p.streak=(p.last===yday())?p.streak+1:1;p.last=t}
-const T=[0,60,150,280,450,650,900,1200],TT=['مبتدئة','مستكشفة','نجمة صاعدة','مجتهدة','متقنة','خبيرة','بطلة الصلاة','ملكة المعرفة'];
+const T=[0,60,150,280,450,650,900,1200],TT=['بتلة صغيرة','فراشة نشيطة','لؤلؤة متألقة','وردة مجتهدة','أميرة النور','نجمة ساطعة','ياسمينة الصلاة','ملكة المعرفة'];
 function lv(xp){let i=0;while(i+1<T.length&&xp>=T[i+1])i++;return {n:i+1,t:TT[i],a:T[i],b:(T[i+1]!==undefined?T[i+1]:null)}}
 const ST=p=>Object.keys(p.stages).reduce((a,k)=>a+p.stages[k].stars,0);
 const BON=[0,5,15,30];
@@ -232,12 +232,12 @@ const BADGES=[
 {id:'first',n:'الخطوة الأولى',d:'أكملي أي محطة',c:'#e0568f',ok:p=>Object.keys(p.stages).length>=1},
 {id:'all5',n:'رحّالة',d:'أكملي المحطات الخمس',c:'#8f5bd6',ok:p=>Object.keys(p.stages).length>=5},
 {id:'perfect',n:'بلا أخطاء',d:'نالي 3 نجوم في محطة',c:'#d99a00',ok:p=>Object.keys(p.stages).some(k=>p.stages[k].stars===3)},
-{id:'combo5',n:'سلسلة نارية',d:'5 إجابات صحيحة متتالية',c:'#f08a3c',ok:p=>p.bestCombo>=5},
-{id:'fast',n:'برق',d:'5 إجابات خلال 5 ثوانٍ',c:'#3d8fe0',ok:p=>p.fast>=5},
+{id:'combo5',n:'سلسلة لامعة',d:'5 إجابات صحيحة متتالية',c:'#f08a3c',ok:p=>p.bestCombo>=5},
+{id:'fast',n:'نجمة سريعة',d:'5 إجابات خلال 5 ثوانٍ',c:'#3d8fe0',ok:p=>p.fast>=5},
 {id:'streak3',n:'مثابرة',d:'العبي 3 أيام متتالية',c:'#1fa398',ok:p=>streakNow(p)>=3},
 {id:'daily',n:'متحدية اليوم',d:'أنجزي التحدي اليومي',c:'#c0476b',ok:p=>!!p.daily},
 {id:'duel',n:'فارسة',d:'افوزي بمبارزة',c:'#5b8a3a',ok:p=>p.wins>=1},
-{id:'lvl4',n:'مجتهدة',d:'بلوغ المستوى 4',c:'#7a5cc0',ok:p=>lv(p.xp).n>=4}];
+{id:'lvl4',n:'وردة المعرفة',d:'بلوغ المستوى 4',c:'#7a5cc0',ok:p=>lv(p.xp).n>=4}];
 let NEWB=[];
 function checkB(p){BADGES.forEach(b=>{if(!p.badges[b.id]&&b.ok(p)){p.badges[b.id]=today();NEWB.push(b);toast('وسام جديد: '+b.n)}})}
 function addXP(p,n){const before=lv(p.xp).n;p.xp+=n;const a=lv(p.xp);if(a.n>before)toast('مستوى جديد: '+a.t)}
